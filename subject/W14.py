@@ -1,4 +1,3 @@
-
 def a():
   input_string = input("請輸入抽獎號碼：").split()
 
@@ -12,16 +11,18 @@ def a():
 
   print(f'{search_value}{"有" if search_value in set_value else "沒有"}被抽到')
 
+
 def b():
   must_subject = set(input("請輸入必修科目：").split())
   ready_subject = set(input("請輸入已修科目：").split())
 
   print(
-    f"{"已修完所有必修" if must_subject <= ready_subject else "尚未修完必修"}")
+      f"{"已修完所有必修" if must_subject <= ready_subject else "尚未修完必修"}")
   diff = sorted(must_subject.difference(ready_subject))
   print(f"還缺科目：{"無" if len(diff) == 0 else " ".join(diff)}")
   diff2 = sorted(ready_subject.difference(must_subject))
   print(f"多修科目：{" ".join(diff2)}")
+
 
 def c():
   action = input("請輸入操作：")
@@ -53,3 +54,21 @@ def c():
     print(f"清單：{" ".join(book_list)}")
   else:
     print(f'清單是空的')
+
+
+club_A = set(input("請輸入社團A：").split())
+club_B = set(input("請輸入社團B：").split())
+club_C = set(input("請輸入社團C：").split())
+
+triple_join_people = sorted(club_A & club_B & club_C)
+at_least_two = (club_A & club_B) | (club_B & club_C) | (club_A & club_C)
+one_club_joiner = sorted((club_A|club_B|club_C)-at_least_two)
+
+print(
+    f'三個社都參加：{" ".join(triple_join_people) if len(triple_join_people) > 0 else "無"}')
+
+print(
+    f'只參加一社：{" ".join(one_club_joiner) if len(one_club_joiner) > 0 else "無"}')
+
+print(
+    f'至少參加兩社：{" ".join(sorted(at_least_two)) if len(at_least_two) > 0 else "無"}')
