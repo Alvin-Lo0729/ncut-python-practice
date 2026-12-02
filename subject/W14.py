@@ -23,33 +23,33 @@ def b():
   diff2 = sorted(ready_subject.difference(must_subject))
   print(f"多修科目：{" ".join(diff2)}")
 
-
-action=input("請輸入操作：")
-book_list=set()
-while action!="結束":
-  match action:
-    case "加入":
-      book_name=input("請輸入書名：")
-      if book_name not in book_list:
-        book_list.add(book_name)
-        print(f'已加入 {book_name}')
-      else:
-        print(f'{book_name} 已在清單中')
-    case "移除":
-
-       book_name = input("請輸入書名：")
-       if book_name  in book_list:
-         book_list.discard(book_name)
-         print(f'已移除 {book_name}')
-       else:
-         print(f'{book_name} 不在清單中')
-    case _:
-      print(f'請輸入加入、移除或結束')
-
+def c():
   action = input("請輸入操作：")
+  book_list = set()
+  while action != "結束":
+    match action:
+      case "加入":
+        book_name = input("請輸入書名：")
+        if book_name not in book_list:
+          book_list.add(book_name)
+          print(f'已加入 {book_name}')
+        else:
+          print(f'{book_name} 已在清單中')
+      case "移除":
 
-print(f'清單共 {len(book_list)} 本')
-if len(book_list)>0:
-  print(f"清單：{" ".join(book_list)}")
-else:
-  print(f'清單是空的')
+        book_name = input("請輸入書名：")
+        if book_name in book_list:
+          book_list.discard(book_name)
+          print(f'已移除 {book_name}')
+        else:
+          print(f'{book_name} 不在清單中')
+      case _:
+        print(f'請輸入加入、移除或結束')
+
+    action = input("請輸入操作：")
+
+  print(f'清單共 {len(book_list)} 本')
+  if len(book_list) > 0:
+    print(f"清單：{" ".join(book_list)}")
+  else:
+    print(f'清單是空的')
