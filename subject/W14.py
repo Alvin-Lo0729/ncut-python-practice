@@ -56,19 +56,20 @@ def c():
     print(f'清單是空的')
 
 
-club_A = set(input("請輸入社團A：").split())
-club_B = set(input("請輸入社團B：").split())
-club_C = set(input("請輸入社團C：").split())
+def d():
+  club_A = set(input("請輸入社團A：").split())
+  club_B = set(input("請輸入社團B：").split())
+  club_C = set(input("請輸入社團C：").split())
 
-triple_join_people = sorted(club_A & club_B & club_C)
-at_least_two = (club_A & club_B) | (club_B & club_C) | (club_A & club_C)
-one_club_joiner = sorted((club_A|club_B|club_C)-at_least_two)
+  triple_join_people = sorted(club_A & club_B & club_C)
+  at_least_two = (club_A & club_B) | (club_B & club_C) | (club_A & club_C)
+  one_club_joiner = sorted((club_A | club_B | club_C) - at_least_two)
 
-print(
-    f'三個社都參加：{" ".join(triple_join_people) if len(triple_join_people) > 0 else "無"}')
+  print(
+      f'三個社都參加：{" ".join(triple_join_people) if len(triple_join_people) > 0 else "無"}')
 
-print(
-    f'只參加一社：{" ".join(one_club_joiner) if len(one_club_joiner) > 0 else "無"}')
+  print(
+      f'只參加一社：{" ".join(one_club_joiner) if len(one_club_joiner) > 0 else "無"}')
 
-print(
-    f'至少參加兩社：{" ".join(sorted(at_least_two)) if len(at_least_two) > 0 else "無"}')
+  print(
+      f'至少參加兩社：{" ".join(sorted(at_least_two)) if len(at_least_two) > 0 else "無"}')
