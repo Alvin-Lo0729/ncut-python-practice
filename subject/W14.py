@@ -74,6 +74,7 @@ def d():
   print(
       f'至少參加兩社：{" ".join(sorted(at_least_two)) if len(at_least_two) > 0 else "無"}')
 
+
 def e():
   enroll = {
     "Python": {"Amy", "Bob", "Cindy", "David"},
@@ -102,10 +103,27 @@ def e():
     only_2_subject_student = sorted(subject_2 - subject_1)
 
     print(
-      f'共同修課：{" ".join(common_student) if len(common_student) > 0 else "無"}')
+        f'共同修課：{" ".join(common_student) if len(common_student) > 0 else "無"}')
     print(f'只修第1門：{" ".join(only_1_subject_student)}')
     print(f'只修第2門：{" ".join(only_2_subject_student)}')
     if len(common_student) > 0:
       print(f'共同學生有：{len(common_student)}人')
     else:
       print(f'兩門課沒有共同學生')
+
+
+first_meeting = set(input(f'請輸入上午場：').split())
+second_meeting = set(input(f'請輸入下午場：').split())
+
+have_two_meeting = first_meeting & second_meeting
+only_one_meeting= first_meeting ^ second_meeting
+
+print(f'兩場都報名：{" ".join(have_two_meeting) if len(have_two_meeting)>0 else "無"}')
+if len(only_one_meeting)>0:
+  print(
+    f'只報名一場的有{len(only_one_meeting)}人')
+else:
+  print(f"只報名一場：無")
+  print(f"兩場報名名單相同")
+
+
