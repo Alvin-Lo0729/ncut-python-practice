@@ -23,8 +23,10 @@ your_number_set = set(your_number_list)
 open_number = set(input('開獎號碼：').split())
 
 if len(your_number_set) != len(your_number_list):
-    print(f'號碼重複，請重新輸入')
+    print('號碼重複，請重新輸入')
 else:
     muti_number = your_number_set & open_number
     print(f'中 {len(muti_number)} 個')
-    print(f'中獎號碼：{" ".join(sorted(muti_number)) or "無"}')
+
+    print(
+        f'中獎號碼：{" ".join(map(str, sorted(map(int, muti_number)))) or "無"}')
