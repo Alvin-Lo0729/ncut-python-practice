@@ -22,8 +22,8 @@ level_number=int(input('請輸入層數：'))
 
 for i in range(1,level_number+1):
     row=[]
-    for j in range(i):
-        row.append(i*(j+1))
+    for j in range(1,i+1):
+        row.append(i*j)
 
     total_row_list.append(row)
 for row in total_row_list:
